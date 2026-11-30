@@ -1,5 +1,5 @@
 import { ShareButton } from "@/components/ShareButton";
-import { business } from "@/lib/content";
+import { business, siteContent } from "@/lib/content";
 import { FacebookIcon, InstagramIcon, TikTokIcon } from "@/lib/icons";
 const links = [
   {
@@ -27,8 +27,8 @@ export function MediaLinks() {
       <div className="container-page community-inner">
         <div>
           <span className="eyebrow">נשארים בקשר</span>
-          <h2>עוד חלקים. עוד עדכונים.</h2>
-          <p>הכירו אותנו גם ברשתות, ושתפו עם מי שצריך חלק לרכב.</p>
+          <h2>{siteContent.media.title}</h2>
+          <p>{siteContent.media.description}</p>
         </div>
         <div className="social-links">
           {links.map(({ label, text, href, Icon }) => (

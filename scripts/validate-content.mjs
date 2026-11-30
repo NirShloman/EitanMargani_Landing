@@ -26,7 +26,8 @@ requiredString(content.business?.name, "business.name");
 requiredString(content.business?.phoneRaw, "business.phoneRaw");
 requiredString(content.business?.email, "business.email");
 requiredArray(content.benefits?.items, "benefits.items");
-requiredArray(content.promotions?.items, "promotions.items");
+const promotions = JSON.parse(fs.readFileSync(path.join(path.dirname(filePath), "promotions.json"), "utf8"));
+requiredArray(promotions.items, "promotions.items");
 requiredArray(content.faq?.items, "faq.items");
 
 for (const [index, item] of content.benefits.items.entries()) {
@@ -35,12 +36,12 @@ for (const [index, item] of content.benefits.items.entries()) {
   assert(allowedIcons.has(item.icon), `benefits.items[${index}].icon אינו אייקון נתמך`);
 }
 
-for (const [index, item] of content.promotions.items.entries()) {
+for (const [index, item] of promotions.items.entries()) {
   requiredString(item.title, `promotions.items[${index}].title`);
-  requiredString(item.subtitle, `promotions.items[${index}].subtitle`);
-  requiredString(item.note, `promotions.items[${index}].note`);
+  requiredString(item.description, `promotions.items[${index}].description`);
+  requiredString(item.price, `promotions.items[${index}].price`);
   assert(allowedIcons.has(item.icon), `promotions.items[${index}].icon אינו אייקון נתמך`);
-  assert(item.tone === "blue" || item.tone === "yellow", `promotions.items[${index}].tone חייב להיות blue או yellow`);
+  requiredString(item.category, `promotions.items[${index}].category`);
 }
 
 console.log("✅ Content validation passed");

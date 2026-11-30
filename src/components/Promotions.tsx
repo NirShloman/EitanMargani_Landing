@@ -2,36 +2,26 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { business, promotionsContent } from "@/lib/content";
 import { MessageIcon, iconMap } from "@/lib/icons";
 import { getWhatsappUrl } from "@/lib/links";
-const icons = [iconMap.disc, iconMap.gauge, iconMap.battery, iconMap.spark];
 export function Promotions() {
   return (
     <section id="promotions" className="section promotions-section">
       <div className="container-page">
         <div className="section-title-row">
           <SectionHeader
-            title="חלקים נבחרים. מחירי יבואן."
-            description="מצאתם מה שחיפשתם? שלחו לנו את פרטי הרכב ונבדוק התאמה."
+            title={promotionsContent.title}
+            description={promotionsContent.description}
           />
           <a className="text-link" href="#part-finder">
             צריכים חלק אחר? <span aria-hidden="true">←</span>
           </a>
         </div>
         <div className="promotions-grid">
-          {promotionsContent.items.map((promo, index) => {
-            const Icon = icons[index % icons.length];
+          {promotionsContent.items.map((promo) => {
+            const Icon = iconMap[promo.icon];
             return (
               <article key={promo.title} className="promo-card">
                 <div className="promo-visual">
-                  <span className="promo-category">
-                    {
-                      [
-                        "מערכת בלימה",
-                        "טיפול תקופתי",
-                        "חשמל לרכב",
-                        "תאורה ואביזרים",
-                      ][index % 4]
-                    }
-                  </span>
+                  <span className="promo-category">{promo.category}</span>
                   <Icon aria-hidden="true" />
                 </div>
                 <div className="promo-content">

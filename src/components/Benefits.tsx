@@ -6,7 +6,7 @@ export function Benefits() {
     <section id="benefits" className="section benefits-section">
       <div className="container-page">
         <SectionHeader
-          title="איך אנחנו עוזרים לכם לבחור חלק"
+          title={siteContent.benefits.title}
         />
         <div className="benefits-grid">
           {siteContent.benefits.items.map((item) => {

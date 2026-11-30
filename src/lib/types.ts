@@ -16,6 +16,7 @@ export type IconName =
 export type PromotionTone = "blue" | "yellow";
 
 export type SiteContent = {
+  hero: { title: string; accent: string; description: string; compatibility: string; trust: string[] };
   seo: {
     siteUrl: string;
     title: string;
@@ -58,6 +59,7 @@ export type SiteContent = {
     items: Array<{ question: string; answer: string }>;
   };
   contact: {
+    accent: string;
     title: string;
     description: string;
     whatsappButton: string;
@@ -77,5 +79,7 @@ export type PromotionsContent = ContentSection & {
     title: string;
     description: string;
     price: string;
+    category: string;
+    icon: IconName;
   }>;
 };

@@ -8,7 +8,7 @@ export function FAQ() {
         <div>
           <SectionHeader
             eyebrow="טוב לדעת"
-            title="שאלות קטנות. תשובות ברורות."
+            title={siteContent.faq.title}
             description="כל מה שכדאי לדעת לפני שמזמינים."
           />
           <a href="#contact" className="text-link">

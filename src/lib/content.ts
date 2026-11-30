@@ -65,5 +65,5 @@ const promotions = rawPromotions as PromotionsContent;
 validatePromotions(promotions);
 
 export const siteContent = content;
-export const business = content.business;
+export const business = { ...content.business, phoneRaw: content.business.phoneDisplay.replace(/\D/g, "") };
 export const promotionsContent = promotions;

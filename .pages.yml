@@ -1,0 +1,303 @@
+content:
+  - name: promotions
+    label: מבצעים ומחירים
+    type: file
+    path: src/content/promotions.json
+    fields:
+      - name: eyebrow
+        type: "string"
+        hidden: true
+      - name: title
+        label: "כותרת"
+        type: "string"
+        required: true
+      - name: description
+        label: "תיאור"
+        type: "text"
+        required: true
+      - name: items
+        label: "המבצעים בעמוד"
+        type: "object"
+        required: true
+        fields:
+          - name: title
+            label: "שם המבצע"
+            type: "string"
+            required: true
+          - name: description
+            label: "תיאור"
+            type: "text"
+            required: true
+          - name: price
+            label: "מחיר לתצוגה"
+            type: "string"
+            required: true
+            description: "לדוגמה: החל מ־180 ₪ או מחיר לפי בירור"
+          - name: category
+            label: "קטגוריה"
+            type: "string"
+            required: true
+          - name: icon
+            label: "סמל"
+            type: "select"
+            required: true
+            options: {"values": [{"value": "battery", "label": "מצבר"}, {"value": "car", "label": "רכב"}, {"value": "check", "label": "סימון"}, {"value": "clock", "label": "שעון"}, {"value": "disc", "label": "בלמים"}, {"value": "gauge", "label": "מד"}, {"value": "headphones", "label": "אוזניות"}, {"value": "shield", "label": "מגן"}, {"value": "spark", "label": "ברק"}, {"value": "tag", "label": "תג מחיר"}, {"value": "target", "label": "מטרה"}, {"value": "truck", "label": "משאית"}, {"value": "wrench", "label": "כלי עבודה"}]}
+            default: "tag"
+        list: {"min": 1, "collapsible": {"collapsed": true, "summary": "{title}"}}
+  - name: site
+    label: תוכן העמוד ופרטי העסק
+    type: file
+    path: src/content/site.json
+    fields:
+      - name: hero
+        label: "פתיחת העמוד"
+        type: "object"
+        required: true
+        fields:
+          - name: title
+            label: "כותרת"
+            type: "string"
+            required: true
+          - name: accent
+            label: "שורת הכותרת בצהוב"
+            type: "string"
+            required: true
+          - name: description
+            label: "תיאור"
+            type: "text"
+            required: true
+          - name: compatibility
+            label: "התאמה לדגמי רכב"
+            type: "text"
+            required: true
+          - name: trust
+            label: "יתרונות בקצרה"
+            type: "string"
+            required: true
+            list: true
+      - name: business
+        label: "פרטי העסק ודרכי קשר"
+        type: "object"
+        required: true
+        fields:
+          - name: name
+            label: "שם העסק המלא"
+            type: "string"
+            required: true
+          - name: shortName
+            label: "שם לתצוגה בלוגו"
+            type: "string"
+            required: true
+          - name: phoneDisplay
+            label: "טלפון לשיחות ולוואטסאפ"
+            type: "string"
+            required: true
+            pattern: {"regex": "^0(?:[ -]?\\d){8,9}$", "message": "הקלידו מספר ישראלי שמתחיל ב־0, ניתן להוסיף מקפים"}
+          - name: phoneRaw
+            type: "string"
+            hidden: true
+          - name: email
+            label: "כתובת דוא״ל"
+            type: "string"
+            required: true
+            pattern: "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+          - name: address
+            label: "כתובת העסק"
+            type: "string"
+            required: true
+          - name: hours
+            label: "שעות פעילות"
+            type: "string"
+            required: true
+            list: {"min": 1}
+          - name: wazeUrl
+            label: "קישור לניווט ב־Waze"
+            type: "string"
+            required: true
+            pattern: {"regex": "^https://[^\\s]+$", "message": "הדביקו קישור מלא שמתחיל ב־https://"}
+          - name: googleMapsUrl
+            label: "קישור למפות Google"
+            type: "string"
+            required: true
+            pattern: {"regex": "^https://[^\\s]+$", "message": "הדביקו קישור מלא שמתחיל ב־https://"}
+          - name: whatsappMessage
+            label: "הודעת הפתיחה מכפתור יצירת הקשר"
+            type: "text"
+            required: true
+          - name: social
+            label: "רשתות חברתיות"
+            type: "object"
+            required: true
+            fields:
+              - name: facebook
+                label: "פייסבוק"
+                type: "string"
+                required: true
+                pattern: {"regex": "^https://[^\\s]+$", "message": "הדביקו קישור מלא שמתחיל ב־https://"}
+              - name: instagram
+                label: "אינסטגרם"
+                type: "string"
+                required: true
+                pattern: {"regex": "^https://[^\\s]+$", "message": "הדביקו קישור מלא שמתחיל ב־https://"}
+              - name: tiktok
+                label: "טיקטוק"
+                type: "string"
+                required: true
+                pattern: {"regex": "^https://[^\\s]+$", "message": "הדביקו קישור מלא שמתחיל ב־https://"}
+          - name: blessing
+            label: "ברכה בתחתית העמוד"
+            type: "string"
+            required: true
+          - name: tagline
+            label: "תיאור קצר לשיתוף"
+            type: "string"
+            required: true
+          - name: heroText
+            type: "string"
+            hidden: true
+          - name: brands
+            type: "string"
+            hidden: true
+            list: true
+          - name: brandLine
+            type: "string"
+            hidden: true
+      - name: benefits
+        label: "יתרונות השירות"
+        type: "object"
+        required: true
+        fields:
+          - name: title
+            label: "כותרת"
+            type: "string"
+            required: true
+          - name: description
+            type: "string"
+            hidden: true
+          - name: eyebrow
+            type: "string"
+            hidden: true
+          - name: items
+            label: "יתרונות"
+            type: "object"
+            required: true
+            fields:
+              - name: title
+                label: "כותרת"
+                type: "string"
+                required: true
+              - name: text
+                label: "הסבר"
+                type: "text"
+                required: true
+              - name: icon
+                label: "סמל"
+                type: "select"
+                required: true
+                options: {"values": [{"value": "battery", "label": "מצבר"}, {"value": "car", "label": "רכב"}, {"value": "check", "label": "סימון"}, {"value": "clock", "label": "שעון"}, {"value": "disc", "label": "בלמים"}, {"value": "gauge", "label": "מד"}, {"value": "headphones", "label": "אוזניות"}, {"value": "shield", "label": "מגן"}, {"value": "spark", "label": "ברק"}, {"value": "tag", "label": "תג מחיר"}, {"value": "target", "label": "מטרה"}, {"value": "truck", "label": "משאית"}, {"value": "wrench", "label": "כלי עבודה"}]}
+                default: "tag"
+            list: {"min": 1, "collapsible": {"collapsed": true, "summary": "{title}"}}
+      - name: faq
+        label: "שאלות נפוצות"
+        type: "object"
+        required: true
+        fields:
+          - name: title
+            label: "כותרת"
+            type: "string"
+            required: true
+          - name: items
+            label: "שאלות ותשובות"
+            type: "object"
+            required: true
+            fields:
+              - name: question
+                label: "שאלה"
+                type: "string"
+                required: true
+              - name: answer
+                label: "תשובה"
+                type: "text"
+                required: true
+            list: {"min": 1, "collapsible": {"collapsed": true, "summary": "{question}"}}
+      - name: contact
+        label: "אזור יצירת הקשר"
+        type: "object"
+        required: true
+        fields:
+          - name: title
+            label: "כותרת"
+            type: "string"
+            required: true
+          - name: accent
+            label: "שורת הכותרת בצהוב"
+            type: "string"
+            required: true
+          - name: description
+            label: "תיאור"
+            type: "text"
+            required: true
+          - name: whatsappButton
+            label: "כפתור וואטסאפ"
+            type: "string"
+            required: true
+          - name: phoneButton
+            label: "כפתור שיחה"
+            type: "string"
+            required: true
+          - name: emailButton
+            type: "string"
+            hidden: true
+      - name: media
+        label: "שיתוף ורשתות"
+        type: "object"
+        required: true
+        fields:
+          - name: title
+            label: "כותרת"
+            type: "string"
+            required: true
+          - name: description
+            label: "תיאור"
+            type: "text"
+            required: true
+          - name: shareButtonText
+            label: "כפתור השיתוף"
+            type: "string"
+            required: true
+      - name: seo
+        label: "תצוגה בחיפוש ובשיתוף"
+        type: "object"
+        required: true
+        fields:
+          - name: title
+            label: "כותרת"
+            type: "string"
+            required: true
+          - name: description
+            label: "תיאור"
+            type: "text"
+            required: true
+          - name: keywords
+            label: "מילות מפתח"
+            type: "string"
+            required: true
+            list: true
+          - name: siteUrl
+            type: "string"
+            hidden: true
+      - name: navigation
+        label: "תפריט הניווט"
+        type: "object"
+        required: true
+        fields:
+          - name: label
+            label: "כיתוב בתפריט"
+            type: "string"
+            required: true
+          - name: href
+            label: "אזור בעמוד"
+            type: "select"
+            required: true
+            options: {"values": ["#benefits", "#promotions", "#media", "#faq", "#contact"]}
+        list: {"min": 1, "collapsible": {"collapsed": true, "summary": "{label}"}}

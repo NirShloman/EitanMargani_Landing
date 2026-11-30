@@ -1,5 +1,5 @@
 import { PartFinder } from "@/components/PartFinder";
-import { business } from "@/lib/content";
+import { business, siteContent } from "@/lib/content";
 import { iconMap, PhoneIcon } from "@/lib/icons";
 import { getTelUrl } from "@/lib/links";
 export function Hero() {
@@ -17,13 +17,12 @@ export function Hero() {
       <div className="container-page hero-layout">
         <div className="hero-copy">
           <h1>
-            החלק הנכון.
+            {siteContent.hero.title}
             <br />
-            <span>בדיוק לרכב שלך.</span>
+            <span>{siteContent.hero.accent}</span>
           </h1>
           <p className="hero-description">
-            מחפשים חלק חילוף? שלחו מספר רכב או דגם ואת שם החלק,
-            ונחזור אליכם עם התאמה, מחיר ואפשרויות אספקה.
+            {siteContent.hero.description}
           </p>
           <div className="hero-actions">
             <a href="#part-finder" className="button button-primary">
@@ -35,7 +34,7 @@ export function Hero() {
             </a>
           </div>
           <div className="hero-trust">
-            {["התאמה לפי פרטי הרכב", "משלוח לכל הארץ", "שירות אישי"].map(
+            {siteContent.hero.trust.map(
               (text) => (
                 <span key={text}>
                   <Check aria-hidden="true" />
@@ -49,8 +48,7 @@ export function Hero() {
       </div>
       <div className="hero-compatibility">
         <p className="container-page">
-          אנחנו מספקים חלקי חילוף לדגמים נבחרים של סקודה, פולקסווגן, אאודי
-          וסיאט.
+          {siteContent.hero.compatibility}
         </p>
       </div>
     </header>

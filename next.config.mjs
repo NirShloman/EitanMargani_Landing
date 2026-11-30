@@ -30,6 +30,13 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+  async redirects() {
+    return [{
+      source: "/admin",
+      destination: "https://app.pagescms.org/",
+      permanent: false
+    }];
+  },
   output: "standalone",
   poweredByHeader: false,
   compress: true,

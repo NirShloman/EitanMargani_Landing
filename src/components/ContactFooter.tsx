@@ -1,5 +1,5 @@
 import { ActionButtons } from "@/components/ActionButtons";
-import { business } from "@/lib/content";
+import { business, siteContent } from "@/lib/content";
 import { getMailUrl, getTelUrl } from "@/lib/links";
 import { MapPinIcon, iconMap } from "@/lib/icons";
 export function ContactFooter() {
@@ -11,17 +11,17 @@ export function ContactFooter() {
           <div>
             <span className="eyebrow">החלק הבא שלכם מתחיל בשיחה</span>
             <h2>
-              הרכב שלכם.
+              {siteContent.contact.title}
               <br />
-              <span>השירות שלנו.</span>
+              <span>{siteContent.contact.accent}</span>
             </h2>
-            <p>מספר רכב, דגם או תמונה — שלחו לנו ונמצא יחד את החלק המתאים.</p>
+            <p>{siteContent.contact.description}</p>
           </div>
           <ActionButtons />
         </div>
         <div className="contact-grid">
           <div>
-            <h3>איתן מרגאני</h3>
+            <h3>{business.shortName}</h3>
             <p>יבוא ושיווק חלקי חילוף לרכב</p>
             <a href={getTelUrl(business.phoneRaw)} className="contact-phone">
               <bdi>{business.phoneDisplay}</bdi>
