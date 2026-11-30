@@ -10,16 +10,18 @@ import { StructuredData } from "@/components/StructuredData";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-brand-ink text-white">
+    <>
       <StructuredData />
       <NavBar />
-      <Hero />
-      <Benefits />
-      <Promotions />
-      <MediaLinks />
-      <FAQ />
+      <main id="main-content" tabIndex={-1}>
+        <Hero />
+        <Benefits />
+        <Promotions />
+        <MediaLinks />
+        <FAQ />
+      </main>
       <ContactFooter />
       <FloatingCTA />
-    </main>
+    </>
   );
 }

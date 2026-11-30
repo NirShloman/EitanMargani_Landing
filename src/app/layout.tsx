@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteContent.seo.siteUrl),
   title: {
     default: siteContent.seo.title,
-    template: `%s | ${business.shortName}`
+    template: `%s | ${business.shortName}`,
   },
   description: siteContent.seo.description,
   keywords: siteContent.seo.keywords,
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
       index: true,
       follow: true,
       "max-image-preview": "large",
-      "max-snippet": -1
-    }
+      "max-snippet": -1,
+    },
   },
   openGraph: {
     type: "website",
@@ -42,23 +42,28 @@ export const metadata: Metadata = {
         url: "/images/sign.jpg",
         width: 1200,
         height: 630,
-        alt: business.name
-      }
-    ]
-  }
+        alt: business.name,
+      },
+    ],
+  },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: "#F9D915",
-  colorScheme: "light"
+  colorScheme: "light",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="he" dir="rtl">
       <body className={heebo.className} suppressHydrationWarning>
+        <a href="#main-content" className="skip-link">
+          דילוג לתוכן הראשי
+        </a>
         {children}
       </body>
     </html>
